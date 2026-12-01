@@ -28,10 +28,8 @@ jobs:
         with:
           gradle-version: '8.4'
 
-      - name: Generate Wrapper in isolated directory
+      - name: Generate Gradle Wrapper
         run: |
-          mkdir -p "$RUNNER_TEMP/wrapper-bootstrap"
-          cd "$RUNNER_TEMP/wrapper-bootstrap"
           gradle wrapper \
             --gradle-version 8.4 \
             --distribution-type bin \
@@ -42,7 +40,7 @@ jobs:
         with:
           name: gradle-wrapper-8.4
           path: |
-            ${{ runner.temp }}/wrapper-bootstrap/gradlew
-            ${{ runner.temp }}/wrapper-bootstrap/gradlew.bat
-            ${{ runner.temp }}/wrapper-bootstrap/gradle/wrapper/gradle-wrapper.jar
-            ${{ runner.temp }}/wrapper-bootstrap/gradle/wrapper/gradle-wrapper.properties
+            gradlew
+            gradlew.bat
+            gradle/wrapper/gradle-wrapper.jar
+            gradle/wrapper/gradle-wrapper.properties
