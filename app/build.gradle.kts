@@ -115,4 +115,21 @@ dependencies {
 
 tasks.withType<Test> {
     useJUnitPlatform()
+
+    systemProperty(
+        "robolectric.dependency.repo.url",
+        "https://repo.maven.apache.org/maven2"
+    )
+    systemProperty(
+        "robolectric.dependency.repo.id",
+        "mavenCentral"
+    )
+
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showExceptions = true
+        showCauses = true
+        showStackTraces = true
+    }
 }

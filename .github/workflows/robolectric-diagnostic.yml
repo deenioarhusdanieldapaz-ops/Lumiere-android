@@ -1,0 +1,50 @@
+name: Robolectric Diagnostic
+
+on:
+  push:
+    branches:
+      - fase2-architecture
+    paths:
+      - 'app/build.gradle.kts'
+      - '.github/workflows/robolectric-diagnostic.yml'
+      - 'app/src/test/**'
+      - 'app/src/main/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    name: Diagnose Robolectric tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.4
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.4'
+
+      - name: Run integration tests with detailed diagnostics
+        run: gradle testDebugUnitTest --stacktrace --info
+
+      - name: Upload test reports and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robolectric-diagnostic-reports
+          path: |
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/test-results/testDebugUnitTest/
+          if-no-files-found: warn
+          retention-days: 14
