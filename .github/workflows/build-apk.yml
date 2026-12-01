@@ -16,10 +16,6 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Setup Gradle
-      uses: gradle/actions/setup-gradle@v5
-      with:
-        gradle-version: 8.4
 
     - name: Decode Keystore
       env:
@@ -33,14 +29,14 @@ jobs:
         LUMIERE_STORE_PASSWORD: ${{ secrets.LUMIERE_STORE_PASSWORD }}
         LUMIERE_KEY_PASSWORD: ${{ secrets.LUMIERE_KEY_PASSWORD }}
         LUMIERE_KEY_ALIAS: ${{ secrets.LUMIERE_KEY_ALIAS }}
-      run: gradle testDebugUnitTest
+      run: ./gradlew testDebugUnitTest
 
     - name: Build with Gradle
       env:
         LUMIERE_STORE_PASSWORD: ${{ secrets.LUMIERE_STORE_PASSWORD }}
         LUMIERE_KEY_PASSWORD: ${{ secrets.LUMIERE_KEY_PASSWORD }}
         LUMIERE_KEY_ALIAS: ${{ secrets.LUMIERE_KEY_ALIAS }}
-      run: gradle assembleDebug
+      run: ./gradlew assembleDebug
 
     - name: Upload APK
       uses: actions/upload-artifact@v5
