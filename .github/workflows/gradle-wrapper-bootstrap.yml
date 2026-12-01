@@ -1,0 +1,48 @@
+name: Gradle Wrapper Bootstrap
+
+on:
+  push:
+    branches:
+      - fase2-architecture
+    paths:
+      - .github/workflows/gradle-wrapper-bootstrap.yml
+
+permissions:
+  contents: read
+
+jobs:
+  generate-wrapper:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.4'
+
+      - name: Generate Wrapper in isolated directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/wrapper-bootstrap"
+          cd "$RUNNER_TEMP/wrapper-bootstrap"
+          gradle wrapper \
+            --gradle-version 8.4 \
+            --distribution-type bin \
+            --gradle-distribution-sha256-sum 3e1af3ae886920c3ac87f7a91f816c0c7c436f276a6eefdb3da152100fef72ae
+
+      - name: Upload Wrapper
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-wrapper-8.4
+          path: |
+            ${{ runner.temp }}/wrapper-bootstrap/gradlew
+            ${{ runner.temp }}/wrapper-bootstrap/gradlew.bat
+            ${{ runner.temp }}/wrapper-bootstrap/gradle/wrapper/gradle-wrapper.jar
+            ${{ runner.temp }}/wrapper-bootstrap/gradle/wrapper/gradle-wrapper.properties
